@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Background Remover</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Background Remover</h1>
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required>
+            <button type="submit">Remove Background</button>
+        </form>
+
+        {% if result_image %}
+        <div class="output">
+            <h2>Output Image</h2>
+            <img src="data:image/png;base64,{{ result_image }}">
+            <a href="data:image/png;base64,{{ result_image }}" download="output.png" class="download-btn">Download</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
